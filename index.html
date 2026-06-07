@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort My Name App by</title>
+    <style>
+        *{
+            font-size: 40px;
+            text-align: center;
+            font-family: cambria;
+
+        }
+        .fc{
+            border:solid;
+            padding: 1%;
+            width: 60%;
+            margin: auto;
+            border-radius: 30px;
+            background-color: antiquewhite;
+        }
+        body{
+            background-color: rebeccapurple;
+        }
+    </style>
+    <script>
+        function sortname(event)
+        {
+            event.preventDefault();
+            let name=document.getElementById("id_name");
+            let msg=document.getElementById("id_msg");
+
+            if(name.value==="")
+            {
+                alert("name should not be Empty");
+                msg.textContent="";
+                name.focus();
+                return;
+            }
+
+            if(name.value.trim()==="")
+            {
+                alert("name should not be blank Space");
+                msg.textContent="";
+                name.focus();
+                return;
+            }
+            let sname=name.value.split("").sort().join("");
+            msg.textContent="sorted name="+sname;
+        }
+    </script>
+</head>
+<body>
+    <body>
+        <h1> Sort My Name App by Umesh</h1>
+        <div class="fc">
+            <form onsubmit="sortname(event)">
+                <input type ="text" id="id_name"
+                placeholder="Enter Name"/>
+                <br/><br/>
+                <input type="submit" value="sort My name"/>
+            </form>
+            <h2 id="id_msg"></h2>
+        </div>
+    
+</body>
+</html>
